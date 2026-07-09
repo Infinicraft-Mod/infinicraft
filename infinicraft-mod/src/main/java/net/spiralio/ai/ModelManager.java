@@ -33,9 +33,9 @@ public class ModelManager {
 
 			REQUIRED PARAMETERS:
 
-			item (String): The output word (in English). Items can be physical things, or concepts such as time or justice. Be creative, and don't shy away from pop culture. (e.g: chat + robot = chatgpt, show + sponge = spongebob)
+			item (String): The output word (in English), with spaces between words. Items can be physical things, or concepts such as time or justice. Be creative, and don't shy away from pop culture. (e.g: chat + robot = chatgpt, show + sponge = spongebob)
 
-			description (String): A visual description of the item in English, formatted like alt text. Do not include vague ideas.  INCLUDE THE ITEM NAME IN ENGLISH IN THE DESCRIPTION.
+			description (String): The prompt used to draw the item's 16x16 game icon. Describe ONLY the object named in "item", shown alone: its shape, parts, materials and colors, in 8 to 15 words. No background, no scene, no surface it rests on, no taste, no smell, no story. It must depict the named item itself, never a related object. INCLUDE THE ITEM NAME IN ENGLISH.
 
 			throwable (Boolean): If the item is throwable or not. Throwable items include small objects that make sense to be thrown.
 
@@ -45,18 +45,26 @@ public class ModelManager {
 
 			color (String): The main color of the item. Please keep this as one word, all lowercase, such as blue, green, black, grey, or cyan.
 
+			tile (Boolean): true ONLY if the item is a block, ore, terrain or raw material whose texture should fill the whole square (stone, sand, ores, planks, desert). false for any object, tool, weapon, food, clothing or creature.
+
 			EXAMPLE INPUT:
 			Animal + Water
 
 			EXAMPLE OUTPUT:
 			{
 			"item": "Fish",
-			"description": "A large blue fish with black eyes and a big fin.",
+			"description": "A blue fish with black eyes, silver scales and a large fin.",
 			"throwable": true,
 			"nutritionalValue": 0.8,
 			"attack": 0.2,
-			"color": "blue"
+			"color": "blue",
+			"tile": false
 			}
+
+			DESCRIPTION EXAMPLES:
+			GOOD: "A golden bread loaf topped with round blueberries."
+			BAD: "A warm bread served on a rustic plate, with a hint of honey." (a plate is a scene, a taste is invisible)
+			GOOD for "Explosive Arrow": "An arrow with a red explosive tip." (an arrow, not a bow)
 
 			MISC EXAMPLES:
 			Player Head + Bone = Body

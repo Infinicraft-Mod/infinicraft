@@ -19,6 +19,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.screen.ScreenHandlerType;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
+import net.spiralio.ai.FaienceManager;
 import net.spiralio.ai.ModelManager;
 import net.spiralio.blocks.InfinicrafterBlock;
 import net.spiralio.blocks.entity.InfinicrafterBlockEntity;
@@ -66,7 +67,8 @@ public class Infinicraft implements ModInitializer {
 
     private final LinkedBlockingQueue<IconRequest> requests = new LinkedBlockingQueue<>();
 
-    public record IconRequest(String itemColor, String itemDescription, BiConsumer<IconResponse, Throwable> callback) {
+    public record IconRequest(String itemColor, String itemDescription, boolean isTile,
+                              BiConsumer<IconResponse, Throwable> callback) {
     }
 
     public record IconResponse(@SerializedName("success") boolean isSuccess,
@@ -81,7 +83,7 @@ public class Infinicraft implements ModInitializer {
         var task = new CompletableFuture<IconResponse>();
 
         try {
-            INSTANCE.requests.put(new IconRequest(itemData.getColor(), itemData.getName() + " - " + itemData.getDescription(), (response, ex) -> {
+            INSTANCE.requests.put(new IconRequest(itemData.getColor(), itemData.getName() + " - " + itemData.getDescription(), itemData.isTile(), (response, ex) -> {
                 if (ex != null) {
                     task.completeExceptionally(ex);
                 } else {
@@ -185,12 +187,26 @@ public class Infinicraft implements ModInitializer {
 
                 ModelManager.init();
 
+                // Spin up the embedded Faience texture generator when the configured
+                // backend is this machine; a remote backend is left untouched.
+                try {
+                    URI serverUri = new URI(CONFIG.INFINICRAFT_SERVER());
+                    String host = serverUri.getHost();
+                    if (host == null || host.equals("localhost") || host.equals("127.0.0.1")) {
+                        FaienceManager.init(serverUri.getPort() == -1 ? FaienceManager.DEFAULT_PORT : serverUri.getPort());
+                    } else {
+                        LOGGER.info("INFINICRAFT_SERVER points to {}, skipping the embedded texture generator and using that backend for textures. Set it back to http://localhost:17707 to generate textures locally.", host);
+                    }
+                } catch (URISyntaxException e) {
+                    LOGGER.error("Invalid INFINICRAFT_SERVER url in config, cannot start the embedded texture generator", e);
+                }
+
                 var httpClient = HttpClient.newBuilder().executor(iconTalkerExecutor).build();
 
                 try {
                     while (!Thread.currentThread().isInterrupted()) {
                         var iconRequest = requests.take();
-                        var httpRequest = HttpRequest.newBuilder().GET().uri(new URIBuilder(new URI(CONFIG.INFINICRAFT_SERVER() + "/img")).setParameter("itemColor", iconRequest.itemColor()).setParameter("itemDescription", iconRequest.itemDescription()).build()).build();
+                        var httpRequest = HttpRequest.newBuilder().GET().uri(new URIBuilder(new URI(CONFIG.INFINICRAFT_SERVER() + "/img")).setParameter("itemColor", iconRequest.itemColor()).setParameter("itemDescription", iconRequest.itemDescription()).setParameter("itemStructure", iconRequest.isTile() ? "tile" : "sprite").build()).build();
 
                         httpClient.sendAsync(httpRequest, GsonBodyHandler.ofJson(JsonHandler.GSON, IconResponse.class)).thenAccept(response -> {
                             if (response.statusCode() >= 400 || response.statusCode() < 200) {
@@ -221,6 +237,7 @@ public class Infinicraft implements ModInitializer {
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             LOGGER.info("Shutting down infinicraft backend server daemon");
             ModelManager.stopServer();
+            FaienceManager.stopServer();
             if (iconTalkerExecutor != null && !iconTalkerExecutor.isShutdown()) {
                 iconTalkerExecutor.shutdown();
                 try {

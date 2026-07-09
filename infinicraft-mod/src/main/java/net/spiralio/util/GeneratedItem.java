@@ -28,6 +28,11 @@ public class GeneratedItem {
     @SerializedName("color")
     private String color;
 
+    // true = full-square block texture ("full tile"), false = item on a
+    // transparent background ("sprite"); decided by the LLM
+    @SerializedName("tile")
+    private boolean isTile;
+
     public String getName() {
         return name;
     }
@@ -90,6 +95,14 @@ public class GeneratedItem {
 
     public void setColor(String color) {
         this.color = color;
+    }
+
+    public boolean isTile() {
+        return isTile;
+    }
+
+    public void setTile(boolean tile) {
+        isTile = tile;
     }
 
     public void copyNbtToStack(ItemStack stack) {

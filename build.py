@@ -1,11 +1,8 @@
 import os
 import shutil
-import zipfile
 import platform
 
 BUILD_VERSION = "4.0.1"
-
-SERVER_VERSION = "2.0.0"
 
 # 1. Check if the "Build" folder exists.
 if os.path.exists("Build"):
@@ -64,16 +61,5 @@ if os.path.exists(libs_path):
 sources_jar = f"Build/infinicraft-{BUILD_VERSION}-sources.jar"
 if os.path.exists(sources_jar):
     os.remove(sources_jar)
-
-# 9. Zip the contents of the "infinicraft-server" folder into "infinicraftServer_vSERVER_VERSION.py".
-server_folder = "infinicraft-server"
-zip_file_path = f"Build/infinicraftServer_v{SERVER_VERSION}.zip"
-
-with zipfile.ZipFile(zip_file_path, "w", zipfile.ZIP_DEFLATED) as zipf:
-    for root, dirs, files in os.walk(server_folder):
-        for file in files:
-            file_path = os.path.join(root, file)
-            arcname = os.path.relpath(file_path, server_folder)
-            zipf.write(file_path, arcname)
 
 print("Build process completed successfully.")

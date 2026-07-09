@@ -15,4 +15,9 @@ public class InfinicraftConfigModel {
 
   public String INFINICRAFT_SERVER = "http://localhost:17707";
   public int SECONDS_TO_TIMEOUT = 60;
+
+  // Texture generation on an NVIDIA GPU (CUDA). Downloads ~2.5 GB of GPU
+  // torch instead of the ~200 MB CPU build; falls back to CPU at runtime
+  // when no compatible driver is found. macOS always uses Metal (MPS).
+  public boolean USE_GPU = false;
 }

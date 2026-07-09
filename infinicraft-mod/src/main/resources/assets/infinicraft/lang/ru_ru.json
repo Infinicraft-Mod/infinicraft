@@ -19,6 +19,8 @@
   "text.config.infinicraft-config.option.PROMPT.tooltip": "Промпт для OpenAI-совместимого API. \nНе рекомендуем изменять его.",
   "text.config.infinicraft-config.option.SHOW_DESCRIPTION": "Показывать описание?",
   "text.config.infinicraft-config.option.SHOW_DESCRIPTION.tooltip": "Нужно ли показывать описание скрафченных\n на умном весртаке предметов в описании.",
+  "text.config.infinicraft-config.option.USE_GPU": "Генерация текстур на GPU? (NVIDIA)",
+  "text.config.infinicraft-config.option.USE_GPU.tooltip": "Запускает ИИ текстур на GPU NVIDIA (CUDA). Однократно скачивает ~2,5 ГБ библиотек вместо ~200 МБ; при отсутствии драйвера используется CPU.",
   "text.config.infinicraft-config.option.SHOW_RECIPE": "Показывать рецепт?",
   "text.config.infinicraft-config.option.SHOW_RECIPE.tooltip": "Нужно ли показывать рецепт скрафченных\n на умном весртаке предметов в описании.",
   "text.config.infinicraft-config.section.sdApiSection": "Генератор текстур",

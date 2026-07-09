@@ -22,6 +22,8 @@ Both AIs run locally, started and stopped with the game:
 - **Items/recipes (text)**: a llama.cpp server is downloaded and run with the bundled LLM (port `17706`).
 - **Textures (images)**: the [Faience](https://github.com/LeChatOTapas/faience-ai) diffusion model. The mod downloads `faience.pth` (~277 MB) into `infinicraft-models/` in your Minecraft instance folder, installs a portable Python (with CPU torch) into `infinicraft-python/`, and runs Faience's `generate.py` through a small local server (port `17707`).
 
+By default everything runs on CPU so it works everywhere. If you have an NVIDIA GPU, enable `USE_GPU` in the mod config to generate textures on it (one-time ~2.5 GB CUDA download instead of ~200 MB; automatic CPU fallback when no compatible driver is found). macOS always uses the GPU through Metal.
+
 The `INFINICRAFT_SERVER` config option still exists: if you point it at anything other than localhost, the mod skips the embedded texture generator and talks to your remote backend instead (same `GET /img?itemColor=&itemDescription=` API).
 
 ## Credits

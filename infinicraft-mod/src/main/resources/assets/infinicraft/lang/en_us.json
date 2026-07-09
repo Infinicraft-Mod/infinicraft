@@ -14,6 +14,8 @@
   "text.config.infinicraft-config.option.SHOW_DESCRIPTION.tooltip": "Show description of custom items in tooltip.",
   "text.config.infinicraft-config.option.SHOW_RECIPE": "Show recipe?",
   "text.config.infinicraft-config.option.SHOW_RECIPE.tooltip": "Show recipe of custom items in tooltip.",
+  "text.config.infinicraft-config.option.USE_GPU": "Generate textures on the GPU? (NVIDIA)",
+  "text.config.infinicraft-config.option.USE_GPU.tooltip": "Runs the texture AI on an NVIDIA GPU (CUDA). Downloads ~2.5 GB of GPU libraries once instead of ~200 MB; falls back to CPU if no compatible driver is found. macOS always uses the GPU (Metal).",
   "text.config.infinicraft-config.section.mainSection": "Main",
   "sounds.infinicraft.drill": "Drilling Sounds"
 }

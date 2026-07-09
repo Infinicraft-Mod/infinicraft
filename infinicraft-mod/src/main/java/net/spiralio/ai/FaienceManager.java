@@ -256,23 +256,46 @@ public class FaienceManager {
 		}
 	}
 
+	// Which torch flavor the config asks for; recorded in the marker file so
+	// flipping USE_GPU triggers a torch swap on the next launch
+	private static String depsVariant() {
+		String os = System.getProperty("os.name").toLowerCase(Locale.ROOT);
+		if (os.contains("mac"))
+			return "mac-" + PYTHON_VERSION;
+		return (Infinicraft.CONFIG.USE_GPU() ? "cuda-" : "cpu-") + PYTHON_VERSION;
+	}
+
 	private static void ensureDepsInstalled() throws IOException, InterruptedException {
-		if (Files.exists(DEPS_MARKER))
+		String wantedVariant = depsVariant();
+		boolean hadInstall = Files.exists(DEPS_MARKER);
+		if (hadInstall && wantedVariant.equals(Files.readString(DEPS_MARKER).trim()))
 			return;
 
-		Infinicraft.LOGGER.info("Installing Faience dependencies (torch, diffusers, transformers), this only happens once...");
+		Infinicraft.LOGGER.info("Installing Faience dependencies ({}), this only happens once...", wantedVariant);
+
+		if (hadInstall) {
+			// An installed torch satisfies "pip install torch" no matter its
+			// cpu/cuda flavor, so a variant switch needs an uninstall first
+			runPip("uninstall", "-y", "torch");
+		}
 
 		String os = System.getProperty("os.name").toLowerCase(Locale.ROOT);
 		if (os.contains("mac")) {
-			// macOS torch wheels only live on PyPI
+			// macOS wheels only live on PyPI; they include GPU (Metal/MPS) support
 			runPip("install", "torch");
+		} else if (Infinicraft.CONFIG.USE_GPU()) {
+			// NVIDIA CUDA build (~2.5 GB); torch falls back to CPU at runtime
+			// when no compatible driver is found. cu126 rather than cu130: any
+			// CUDA 12.x runtime works on every driver since r525 (early 2023),
+			// while CUDA 13 requires r580+.
+			runPip("install", "torch", "--index-url", "https://download.pytorch.org/whl/cu126");
 		} else {
 			// CPU-only wheels: work everywhere and are a fraction of the CUDA download
 			runPip("install", "torch", "--index-url", "https://download.pytorch.org/whl/cpu");
 		}
 		runPip("install", "numpy<2", "diffusers>=0.27", "transformers>=4.44,<5", "Pillow");
 
-		Files.writeString(DEPS_MARKER, PYTHON_VERSION);
+		Files.writeString(DEPS_MARKER, wantedVariant);
 	}
 
 	private static void runPip(String... args) throws IOException, InterruptedException {

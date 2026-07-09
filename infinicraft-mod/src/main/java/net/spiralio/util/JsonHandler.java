@@ -261,6 +261,12 @@ public class JsonHandler {
     }
 
     public static Collection<GeneratedItem> getItems() {
+        try {
+            refreshSavedItems(true);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
         return savedItems.values();
     }
 

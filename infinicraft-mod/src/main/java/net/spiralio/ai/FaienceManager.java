@@ -304,7 +304,10 @@ public class FaienceManager {
 		command.add("-m");
 		command.add("pip");
 		command.addAll(List.of(args));
-		command.add("--no-warn-script-location");
+		if (args.length > 0 && "install".equals(args[0])) {
+			// only "pip install" knows this option; "pip uninstall" rejects it
+			command.add("--no-warn-script-location");
+		}
 
 		ProcessBuilder pb = new ProcessBuilder(command);
 		pb.directory(PYTHON_DIR.toFile());

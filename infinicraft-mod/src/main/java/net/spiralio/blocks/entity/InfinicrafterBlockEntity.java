@@ -479,18 +479,7 @@ public class InfinicrafterBlockEntity extends BlockEntity
 	private void updateItemsFile(GeneratedItem generatedItem) {
 		if (!JsonHandler.doesItemExist(generatedItem.getName())) {
 			JsonHandler.saveItem(generatedItem);
-			Infinicraft.IconRequest(generatedItem).thenAccept(response -> {
-				if (!response.isSuccess()) {
-					Infinicraft.LOGGER.error("Icon request was unsuccessful for item {}", generatedItem.getName());
-				} else {
-					Infinicraft.LOGGER.debug("Icon request was OK for item {}", generatedItem.getName());
-					generatedItem.setTexture(response.image());
-					JsonHandler.saveItem(generatedItem);
-				}
-			}).exceptionally(ex -> {
-				Infinicraft.LOGGER.error("Failed to generate icon request for item {}", generatedItem.getName(), ex);
-				return null;
-			});
+			Infinicraft.requestTexture(generatedItem);
 		}
 	}
 

@@ -97,6 +97,26 @@ public class Infinicraft implements ModInitializer {
         return task;
     }
 
+    /**
+     * Asks the texture backend for an icon and saves it into items.json once it
+     * arrives. Used for freshly crafted items and to heal items whose texture
+     * generation failed in an earlier session.
+     */
+    public static void requestTexture(GeneratedItem generatedItem) {
+        IconRequest(generatedItem).thenAccept(response -> {
+            if (!response.isSuccess()) {
+                LOGGER.error("Icon request was unsuccessful for item {}", generatedItem.getName());
+            } else {
+                LOGGER.debug("Icon request was OK for item {}", generatedItem.getName());
+                generatedItem.setTexture(response.image());
+                JsonHandler.saveItem(generatedItem);
+            }
+        }).exceptionally(ex -> {
+            LOGGER.error("Failed to generate icon request for item {}", generatedItem.getName(), ex);
+            return null;
+        });
+    }
+
     // building blocks (infinitum)
     public static final Block INFINITUM_BLOCK = new Block(FabricBlockSettings.create().strength(4.0f));
     public static final Block SMOOTH_INFINITUM_BLOCK = new Block(FabricBlockSettings.create().strength(4.0f));
@@ -199,6 +219,15 @@ public class Infinicraft implements ModInitializer {
                     }
                 } catch (URISyntaxException e) {
                     LOGGER.error("Invalid INFINICRAFT_SERVER url in config, cannot start the embedded texture generator", e);
+                }
+
+                // Heal items that never received a texture, e.g. because the
+                // texture backend was unreachable when they were crafted
+                for (GeneratedItem item : JsonHandler.getItems()) {
+                    if (item.getTexture() == null) {
+                        LOGGER.info("Requesting missing texture for {}", item.getName());
+                        requestTexture(item);
+                    }
                 }
 
                 var httpClient = HttpClient.newBuilder().executor(iconTalkerExecutor).build();

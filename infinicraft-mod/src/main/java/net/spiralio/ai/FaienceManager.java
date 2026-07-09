@@ -9,12 +9,19 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
@@ -45,6 +52,9 @@ public class FaienceManager {
 
 	// Always resolves to the newest faience-ai release
 	private static final String MODEL_URL = "https://github.com/LeChatOTapas/faience-ai/releases/latest/download/faience.pth";
+	// Used to read the sha256 digest of the latest release, so an already
+	// downloaded model can be updated when a new release is published
+	private static final String MODEL_API_URL = "https://api.github.com/repos/LeChatOTapas/faience-ai/releases/latest";
 
 	// Portable CPython from python-build-standalone
 	private static final String PYTHON_VERSION = "3.11.15";
@@ -84,11 +94,91 @@ public class FaienceManager {
 	// =============================
 
 	private static void ensureModelExists() throws IOException {
-		if (Files.exists(MODEL_PATH))
-			return;
+		String expectedSha256 = fetchLatestModelSha256();
 
-		Infinicraft.LOGGER.info("Downloading Faience model (~277 MB), this only happens once...");
+		if (Files.exists(MODEL_PATH)) {
+			if (expectedSha256 == null)
+				return; // offline or API unavailable: keep the local model
+
+			if (sha256Of(MODEL_PATH).equalsIgnoreCase(expectedSha256))
+				return;
+
+			Infinicraft.LOGGER.info("A new Faience model was released, updating faience.pth...");
+		} else {
+			Infinicraft.LOGGER.info("Downloading Faience model (~277 MB), this only happens once...");
+		}
+
 		downloadWithProgress(MODEL_URL, MODEL_PATH, "faience.pth");
+
+		if (expectedSha256 != null) {
+			String downloadedSha256 = sha256Of(MODEL_PATH);
+			if (!downloadedSha256.equalsIgnoreCase(expectedSha256)) {
+				Files.deleteIfExists(MODEL_PATH);
+				throw new IOException("faience.pth failed sha256 verification (got " + downloadedSha256
+						+ ", expected " + expectedSha256 + "); it will be re-downloaded next launch");
+			}
+		}
+	}
+
+	/**
+	 * Reads the sha256 digest of the faience.pth asset from the latest GitHub
+	 * release. Returns null when it cannot be determined (offline, rate limit,
+	 * missing digest) so the caller can fall back to the local model.
+	 */
+	private static String fetchLatestModelSha256() {
+		try {
+			HttpURLConnection conn = (HttpURLConnection) URI.create(MODEL_API_URL).toURL().openConnection();
+			conn.setConnectTimeout(5_000);
+			conn.setReadTimeout(10_000);
+			conn.setRequestProperty("Accept", "application/vnd.github+json");
+			conn.setRequestProperty("User-Agent", "infinicraft-mod");
+
+			if (conn.getResponseCode() != 200) {
+				Infinicraft.LOGGER.info("Could not check for Faience model updates (HTTP {})", conn.getResponseCode());
+				return null;
+			}
+
+			JsonObject release;
+			try (var reader = new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8)) {
+				release = JsonParser.parseReader(reader).getAsJsonObject();
+			}
+
+			for (JsonElement assetElement : release.getAsJsonArray("assets")) {
+				JsonObject asset = assetElement.getAsJsonObject();
+				if (!"faience.pth".equals(asset.get("name").getAsString()))
+					continue;
+
+				JsonElement digest = asset.get("digest");
+				if (digest == null || digest.isJsonNull() || !digest.getAsString().startsWith("sha256:"))
+					return null;
+
+				return digest.getAsString().substring("sha256:".length());
+			}
+		} catch (Exception e) {
+			Infinicraft.LOGGER.info("Could not check for Faience model updates: {}", e.toString());
+		}
+		return null;
+	}
+
+	private static String sha256Of(Path file) throws IOException {
+		try {
+			MessageDigest digest = MessageDigest.getInstance("SHA-256");
+			try (InputStream in = Files.newInputStream(file)) {
+				byte[] buffer = new byte[1 << 16];
+				int read;
+				while ((read = in.read(buffer)) != -1) {
+					digest.update(buffer, 0, read);
+				}
+			}
+
+			StringBuilder hex = new StringBuilder();
+			for (byte b : digest.digest()) {
+				hex.append(Character.forDigit((b >> 4) & 0xF, 16)).append(Character.forDigit(b & 0xF, 16));
+			}
+			return hex.toString();
+		} catch (NoSuchAlgorithmException e) {
+			throw new IOException(e);
+		}
 	}
 
 	private static Path getPythonBinary() {

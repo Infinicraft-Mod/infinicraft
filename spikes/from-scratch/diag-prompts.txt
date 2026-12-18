@@ -1,0 +1,8 @@
+minecraft block texture: stone
+minecraft block texture: oak planks
+minecraft block texture: redstone ore
+minecraft block texture: deepslate bricks
+minecraft block texture: sand
+minecraft block texture: mossy cobblestone
+minecraft block texture: netherrack
+minecraft block texture: iron block

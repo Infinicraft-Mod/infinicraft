@@ -1,0 +1,1 @@
+{"chunk": "function onBreak(ctx, item, target)\n    ctx.heal(item.nutrition * 4)\n    ctx.feed(item.nutrition * 2)\n    ctx.light(10, 1)\n    ctx.spawnItem(\"firecracker\", 1)\n    ctx.consume()\nend", "hook": "onBreak", "item": {"name": "Firecracker", "kind": "item", "attack": 0.1, "nutrition": 0.0, "throwable": true}}

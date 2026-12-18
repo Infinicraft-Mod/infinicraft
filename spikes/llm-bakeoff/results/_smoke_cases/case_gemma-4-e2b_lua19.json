@@ -1,0 +1,1 @@
+{"chunk": "function onUse(ctx, item, target)\n    if target then\n        ctx.launch(1)\n    end\n    ctx.say(\"You launch yourself with the rocket boots!\")\nend", "hook": "onUse", "item": {"name": "Rocket Boots", "kind": "item", "attack": 0.25, "nutrition": 0.0, "throwable": false}}

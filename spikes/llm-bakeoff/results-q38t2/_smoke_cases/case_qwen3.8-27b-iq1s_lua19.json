@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n  ctx.launch(item.attack * 2)\n  ctx.say(\"Rocket boots boost you upward!\")\nend", "hook": "onUse", "item": {"name": "Rocket Boots", "kind": "item", "attack": 0.25, "nutrition": 0.0, "throwable": false}}

@@ -1,0 +1,1 @@
+{"chunk": "function onAttack(ctx, item, target)\n    if target and target.name then\n        ctx.harm(item.attack * 10)\n        ctx.say(\"You strike the target with the Thorny Vine Whip!\")\n    end\nend", "hook": "onAttack", "item": {"name": "Thorny Vine Whip", "kind": "item", "attack": 0.55, "nutrition": 0.0, "throwable": false}}

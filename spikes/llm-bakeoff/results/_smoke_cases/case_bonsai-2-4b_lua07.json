@@ -1,0 +1,1 @@
+{"chunk": "function onPlace(ctx, item, target)\n    if target then\n        local above = target:find(\"above\")\n        if above then\n            ctx.setBlock(above, \"blue_liquid_lantern\")\n        end\n    end\nend", "hook": "onPlace", "item": {"name": "Liquid Lantern", "kind": "block", "attack": 0.1, "nutrition": 0.0, "throwable": false}}

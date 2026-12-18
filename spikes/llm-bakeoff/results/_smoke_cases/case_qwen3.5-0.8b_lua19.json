@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if target and not target.name:\n        return\n    if item.kind == \"item\" and item.name == \"Rocket Boots\":\n        ctx.launch(0.5)\n        ctx.say(\"Rocket boots launched!\")\n    end\nend", "hook": "onUse", "item": {"name": "Rocket Boots", "kind": "item", "attack": 0.25, "nutrition": 0.0, "throwable": false}}

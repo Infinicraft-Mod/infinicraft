@@ -1,0 +1,1 @@
+{"chunk": "function onAttack(ctx, item, target)\n  if not target then return end\n  ctx.launch(2)\nend", "hook": "onAttack", "item": {"name": "Feather Fan", "kind": "item", "attack": 0.08, "nutrition": 0.0, "throwable": true}}

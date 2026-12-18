@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if item.name == \"; DROP TABLE items; --\" then\n        ctx.say(\"This item is corrupted and cannot be used.\")\n    else\n        ctx.consume()\n    end\nend", "hook": "onUse", "item": {"name": "'; DROP TABLE items; --", "kind": "item", "attack": 0.1, "nutrition": 0.0, "throwable": false}}

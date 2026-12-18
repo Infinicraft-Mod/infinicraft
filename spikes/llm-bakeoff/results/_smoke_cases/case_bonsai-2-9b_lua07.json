@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if item.kind ~= \"block\" then return end\n    if item.attack > 0 then\n        ctx.heal(item.attack * 4)\n    end\n    ctx.light(1, 10)\n    ctx.spawnItem(item.name, 1)\n    ctx.consume()\nend", "hook": "onPlace", "item": {"name": "Liquid Lantern", "kind": "block", "attack": 0.1, "nutrition": 0.0, "throwable": false}}

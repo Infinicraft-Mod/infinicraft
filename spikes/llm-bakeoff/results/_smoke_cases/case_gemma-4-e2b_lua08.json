@@ -1,0 +1,1 @@
+{"chunk": "function onPlace(ctx, item, target)\n    if item.name == \"Slideshow Block\" then\n        ctx.setBlock(item.position + Vector3(0, 1, 0), \"Slideshow Block\")\n    end\nend", "hook": "onPlace", "item": {"name": "Slideshow Block", "kind": "block", "attack": 0.0, "nutrition": 0.0, "throwable": false}}

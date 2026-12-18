@@ -1,0 +1,1 @@
+{"chunk": "function onBreak(ctx, item, target)\n    if item.name == \"Brittle Ice Sword\" then\n        ctx.say(\"You break the Brittle Ice Sword.\")\n        ctx.consume()\n    end\nend", "hook": "onBreak", "item": {"name": "Brittle Ice Sword", "kind": "item", "attack": 0.6, "nutrition": 0.0, "throwable": false}}

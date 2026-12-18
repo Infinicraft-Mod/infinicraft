@@ -7,3 +7,9 @@ infinicraft-mod/src/main/resources/assets/infinicraft/llm.gguf
 
 # macOS
 .DS_Store
+
+# Gradle / Minecraft
+.gradle/
+**/build/
+run/
+*.log

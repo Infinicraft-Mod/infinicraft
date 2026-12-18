@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "infinicraft",
+  "version": "${version}",
+  "name": "Infinicraft",
+  "description": "Generate infinite items and blocks with on-device AI.",
+  "authors": [
+    "Spiralio"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.spiralio.infinicraft.fabric.InfinicraftFabric"
+    ],
+    "client": [
+      "net.spiralio.infinicraft.fabric.client.InfinicraftFabricClient"
+    ],
+    "modmenu": [
+      "net.spiralio.infinicraft.fabric.client.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "infinicraft.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "architectury": ">=22.0.3",
+    "fabric-api": "*",
+    "cloth-config": ">=26.3.159"
+  }
+}

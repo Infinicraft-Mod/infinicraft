@@ -1,0 +1,1 @@
+{"chunk": "function onBreak(ctx, item, target)\n  if not target then\n    ctx.spawnItem(\"Spooky Mushroom\", 1)\n    return\n  end\n  ctx.say(\"Spooky mushroom broken!\")\nend", "hook": "onBreak", "item": {"name": "Spooky Mushroom", "kind": "item", "attack": 0.05, "nutrition": 0.2, "throwable": false}}

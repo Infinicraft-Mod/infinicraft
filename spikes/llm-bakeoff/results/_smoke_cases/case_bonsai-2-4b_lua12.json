@@ -1,0 +1,1 @@
+{"chunk": "function onInteract(ctx, item, target)\n\tif target then\n\t\tctx.say(\"Pet Rock! What do you want?\")\n\t\tctx.launch(1)\n\telse\n\t\tctx.say(\"Pick it up.\")\n\t\tctx.spawnItem(\"Pet Rock\", 1)\n\tend\nend", "hook": "onInteract", "item": {"name": "Pet Rock", "kind": "item", "attack": 0.3, "nutrition": 0.0, "throwable": true}}

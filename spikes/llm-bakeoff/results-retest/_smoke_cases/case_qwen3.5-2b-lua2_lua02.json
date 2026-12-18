@@ -1,0 +1,1 @@
+{"chunk": "function onConsume(ctx, item, target)\n  ctx.say(\"You ate some Glazed Berries!\")\n  ctx.feed(item.nutrition)\nend", "hook": "onConsume", "item": {"name": "Glazed Berries", "kind": "item", "attack": 0.0, "nutrition": 0.35, "throwable": false}}

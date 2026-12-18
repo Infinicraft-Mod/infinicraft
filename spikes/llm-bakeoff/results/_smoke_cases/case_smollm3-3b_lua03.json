@@ -1,0 +1,1 @@
+{"chunk": "function onConsume(ctx, item, target)\n    if target then return end\n    ctx.say(\"You drink the Spicy Stew.\")\n    ctx.heal(item.nutrition * 4)\nend", "hook": "onConsume", "item": {"name": "Spicy Stew", "kind": "item", "attack": 0.1, "nutrition": 0.8, "throwable": false}}

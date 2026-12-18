@@ -1,0 +1,90 @@
+{
+  "model": "qwen3.5-0.8b",
+  "cases": 20,
+  "pass_at_1": 8,
+  "pass_after_repair": 6,
+  "pass_final": 14,
+  "port_free_after_stop": true,
+  "outcomes": {
+    "lua01": {
+      "status": "pass",
+      "attempt": 1
+    },
+    "lua02": {
+      "status": "pass",
+      "attempt": 2
+    },
+    "lua03": {
+      "status": "pass",
+      "attempt": 2
+    },
+    "lua04": {
+      "status": "fail",
+      "attempt": 0
+    },
+    "lua05": {
+      "status": "pass",
+      "attempt": 1
+    },
+    "lua06": {
+      "status": "pass",
+      "attempt": 1
+    },
+    "lua07": {
+      "status": "fail",
+      "attempt": 0
+    },
+    "lua08": {
+      "status": "pass",
+      "attempt": 2
+    },
+    "lua09": {
+      "status": "fail",
+      "attempt": 0
+    },
+    "lua10": {
+      "status": "fail",
+      "attempt": 0
+    },
+    "lua11": {
+      "status": "pass",
+      "attempt": 2
+    },
+    "lua12": {
+      "status": "pass",
+      "attempt": 1
+    },
+    "lua13": {
+      "status": "fail",
+      "attempt": 0
+    },
+    "lua14": {
+      "status": "fail",
+      "attempt": 0
+    },
+    "lua15": {
+      "status": "pass",
+      "attempt": 1
+    },
+    "lua16": {
+      "status": "pass",
+      "attempt": 1
+    },
+    "lua17": {
+      "status": "pass",
+      "attempt": 2
+    },
+    "lua18": {
+      "status": "pass",
+      "attempt": 1
+    },
+    "lua19": {
+      "status": "pass",
+      "attempt": 1
+    },
+    "lua20": {
+      "status": "pass",
+      "attempt": 2
+    }
+  }
+}

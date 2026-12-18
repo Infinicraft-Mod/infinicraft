@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if target then\n        if target.name == \"player\" then\n            ctx.spawnItem(\"rocket\", 1)\n            ctx.launch(1.5)\n            ctx.say(\"Rocket launched!\")\n        end\n    end\nend", "hook": "onUse", "item": {"name": "Rocket Boots", "kind": "item", "attack": 0.25, "nutrition": 0.0, "throwable": false}}

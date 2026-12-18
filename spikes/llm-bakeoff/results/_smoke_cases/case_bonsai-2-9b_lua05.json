@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if not target then return end\n    ctx.harm(1)\nend", "hook": "onAttack", "item": {"name": "Glass Hammer", "kind": "item", "attack": 0.65, "nutrition": 0.0, "throwable": false}}

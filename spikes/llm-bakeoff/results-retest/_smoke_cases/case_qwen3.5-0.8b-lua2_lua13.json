@@ -1,0 +1,1 @@
+{"chunk": "function onBreak(ctx, item, target)\n  if target then target:remove(ctx) end\n  if item.kind == \"block\" then\n    ctx.setBlock(ctx.pos, \"ice\")\n  else\n    ctx.heal(item.nutrition)\n  end\nend", "hook": "onBreak", "item": {"name": "Brittle Ice Sword", "kind": "item", "attack": 0.6, "nutrition": 0.0, "throwable": false}}

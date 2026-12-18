@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if target then\n        ctx.spawnItem(\"golden_key\", 1)\n        ctx.consume()\n    end\nend", "hook": "onInteract", "item": {"name": "Golden Key", "kind": "item", "attack": 0.2, "nutrition": 0.0, "throwable": false}}

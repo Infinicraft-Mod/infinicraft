@@ -1,0 +1,1 @@
+{"chunk": "function onBreak(ctx, item, target)\n  if target then\n    ctx.harm(0.1)\n    ctx.spawnItem(\"spooky_mushroom\", 1)\n  else\n    ctx.heal(0.1)\n  end\nend", "hook": "onBreak", "item": {"name": "Spooky Mushroom", "kind": "item", "attack": 0.05, "nutrition": 0.2, "throwable": false}}

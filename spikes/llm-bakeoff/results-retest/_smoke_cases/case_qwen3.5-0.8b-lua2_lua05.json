@@ -1,0 +1,1 @@
+{"chunk": "function onAttack(ctx, item, target)\n  -- Calculate damage based on attack value and item nutrition\n  -- Since nutrition is 0.0, damage is based on attack value directly\n  ctx.harm(item.attack * 10)\nend", "hook": "onAttack", "item": {"name": "Glass Hammer", "kind": "item", "attack": 0.65, "nutrition": 0.0, "throwable": false}}

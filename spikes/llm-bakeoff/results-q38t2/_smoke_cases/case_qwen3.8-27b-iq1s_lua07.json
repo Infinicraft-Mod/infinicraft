@@ -1,0 +1,1 @@
+{"chunk": "</think>\n\nfunction HOOK(ctx, item, target)\n  if target == nil then\n    ctx.say(\"Liquid Lantern\")\n    ctx.spawnItem(\"Liquid Lantern\", 1)\n    ctx.harm(0.1)\n  end", "hook": "onPlace", "item": {"name": "Liquid Lantern", "kind": "block", "attack": 0.1, "nutrition": 0.0, "throwable": false}}

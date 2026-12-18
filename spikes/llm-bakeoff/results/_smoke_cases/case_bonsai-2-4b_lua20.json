@@ -1,0 +1,1 @@
+{"chunk": "function onInteract(ctx, item, target)\n\tif target then\n\t\tctx.say(\"You open the lock.\")\n\t\tctx.harm(0.2)\n\telse\n\t\tctx.say(\"Nothing to interact with.\")\n\tend\n\tctx.consume()\nend", "hook": "onInteract", "item": {"name": "Golden Key", "kind": "item", "attack": 0.2, "nutrition": 0.0, "throwable": false}}

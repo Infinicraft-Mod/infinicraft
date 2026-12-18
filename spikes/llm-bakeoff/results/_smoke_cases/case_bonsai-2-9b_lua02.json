@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if item.kind ~= \"item\" then return end\n    if item.nutrition > 0 then\n        ctx.feed(item.nutrition)\n    end\n    ctx.consume()\nend", "hook": "onConsume", "item": {"name": "Glazed Berries", "kind": "item", "attack": 0.0, "nutrition": 0.35, "throwable": false}}

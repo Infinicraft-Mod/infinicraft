@@ -1,0 +1,1 @@
+{"chunk": "function onUse(ctx, item, target)\n    ctx.heal(item.nutrition * 4)\n    ctx.light(8, 2)\n    ctx.consume()\nend", "hook": "onUse", "item": {"name": "Rocket Boots", "kind": "item", "attack": 0.25, "nutrition": 0.0, "throwable": false}}

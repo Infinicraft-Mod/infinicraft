@@ -1,0 +1,1 @@
+{"chunk": "function onInteract(ctx, item, target)\n    if target then\n        ctx.say(\"The compass points to gossip, not just treasure.\")\n    else\n        ctx.say(\"This compass points to gossip, not just treasure.\")\n    end\nend", "hook": "onInteract", "item": {"name": "Talking Compass", "kind": "item", "attack": 0.05, "nutrition": 0.0, "throwable": false}}

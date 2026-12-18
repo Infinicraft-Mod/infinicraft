@@ -1,0 +1,91 @@
+{
+  "qwen3.5-0.8b": {
+    "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+    "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+    "bytes": 532517120,
+    "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+    "launch_args": "'exec' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/llama-cpp-linux/llama-b13335/llama-server' '-m' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/models/Qwen3.5-0.8B-Q4_K_M.gguf' '--host' '0.0.0.0' '--port' '17708' '-c' '4096' '--cache-ram' '0' '-t' '8' '--reasoning' 'off'",
+    "used_reasoning_off": true,
+    "server_build": "b13335",
+    "peak_ram_mb_sampled": 1075.3,
+    "port_free_after_stop": true
+  },
+  "qwen3.5-2b": {
+    "file": "Qwen3.5-2B-Q4_K_M.gguf",
+    "repo": "unsloth/Qwen3.5-2B-GGUF",
+    "bytes": 1280835840,
+    "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "launch_args": "'exec' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/llama-cpp-linux/llama-b13335/llama-server' '-m' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/models/Qwen3.5-2B-Q4_K_M.gguf' '--host' '0.0.0.0' '--port' '17708' '-c' '4096' '--cache-ram' '0' '-t' '8' '--reasoning' 'off'",
+    "used_reasoning_off": true,
+    "server_build": "b13335",
+    "peak_ram_mb_sampled": 2133.0,
+    "port_free_after_stop": true
+  },
+  "qwen3.5-4b": {
+    "file": "Qwen3.5-4B-Q4_K_M.gguf",
+    "repo": "unsloth/Qwen3.5-4B-GGUF",
+    "bytes": 2740937888,
+    "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "launch_args": "'exec' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/llama-cpp-linux/llama-b13335/llama-server' '-m' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/models/Qwen3.5-4B-Q4_K_M.gguf' '--host' '0.0.0.0' '--port' '17708' '-c' '4096' '--cache-ram' '0' '-t' '8' '--reasoning' 'off'",
+    "used_reasoning_off": true,
+    "server_build": "b13335",
+    "peak_ram_mb_sampled": 4782.0,
+    "port_free_after_stop": true
+  },
+  "gemma-4-e2b": {
+    "file": "gemma-4-E2B-it-Q4_K_M.gguf",
+    "repo": "unsloth/gemma-4-E2B-it-GGUF",
+    "bytes": 3106738272,
+    "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+    "launch_args": "'exec' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/llama-cpp-linux/llama-b13335/llama-server' '-m' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/models/gemma-4-E2B-it-Q4_K_M.gguf' '--host' '0.0.0.0' '--port' '17708' '-c' '4096' '--cache-ram' '0' '-t' '8' '--reasoning' 'off'",
+    "used_reasoning_off": true,
+    "server_build": "b13335",
+    "peak_ram_mb_sampled": 4370.8,
+    "port_free_after_stop": true
+  },
+  "smollm3-3b": {
+    "file": "SmolLM3-3B-Q4_K_M.gguf",
+    "repo": "unsloth/SmolLM3-3B-GGUF",
+    "bytes": 1915306528,
+    "sha256": "4de907d2d388a5508fb7cb443a06effe14cce3518b0a78d3bdd9e74d9edce989",
+    "launch_args": "'exec' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/llama-cpp-linux/llama-b13335/llama-server' '-m' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/models/SmolLM3-3B-Q4_K_M.gguf' '--host' '0.0.0.0' '--port' '17708' '-c' '4096' '--cache-ram' '0' '-t' '8' '--reasoning' 'off'",
+    "used_reasoning_off": true,
+    "server_build": "b13335",
+    "peak_ram_mb_sampled": 3576.3,
+    "port_free_after_stop": true
+  },
+  "bonsai-2-4b": {
+    "file": "Ternary-Bonsai-2-4B-Q2_0.gguf",
+    "repo": "prism-ml/Ternary-Bonsai-2-4B-gguf",
+    "bytes": 1212103520,
+    "sha256": "64a5183b44921bdb5ac4a6f5f92007821d6ebe5c66997d3c147fd214ab9433d4",
+    "launch_args": "'exec' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/llama-cpp-linux/llama-b13335/llama-server' '-m' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/models/Ternary-Bonsai-2-4B-Q2_0.gguf' '--host' '0.0.0.0' '--port' '17708' '-c' '4096' '--cache-ram' '0' '-t' '8' '--reasoning' 'off'",
+    "used_reasoning_off": true,
+    "server_build": "b13335",
+    "t2_only": false,
+    "lua_prompt": "system-lua.txt",
+    "lua_literal_signature": false,
+    "peak_ram_mb_sampled": 1994.1,
+    "port_free_after_stop": true
+  },
+  "bonsai-2-9b": {
+    "file": "Ternary-Bonsai-2-9B-Q2_0.gguf",
+    "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+    "bytes": 2556640128,
+    "sha256": "1f884aa56aacd2bbbb2e4b7abaead2b1102b74a9c75a23fc33dab916813a384d",
+    "launch_args": "'exec' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/llama-cpp-linux/llama-b13335/llama-server' '-m' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/models/Ternary-Bonsai-2-9B-Q2_0.gguf' '--host' '0.0.0.0' '--port' '17708' '-c' '4096' '--cache-ram' '0' '-t' '8' '--reasoning' 'off'",
+    "used_reasoning_off": true,
+    "server_build": "b13335",
+    "t2_only": false,
+    "lua_prompt": "system-lua.txt",
+    "lua_literal_signature": false,
+    "peak_ram_mb_sampled": 3544.7,
+    "port_free_after_stop": true
+  },
+  "qwen3.8-27b-iq1s": {
+    "file": "Qwen3.8-27B-UD-IQ1_S.gguf",
+    "repo": "unsloth/Qwen3.8-27B-GGUF",
+    "bytes": 6192222208,
+    "sha256": "3895b6eaa91e705c06ad1938d16c22e86f073c6a67df86260a1da79be3d1f887"
+  }
+}

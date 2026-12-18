@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if item.name ~= \"Liquid Lantern\" then return end\n    if not target or target.kind ~= \"entity\" then return end\n    ctx.spawnItem(\"Liquid Lantern\", 1)\nend", "hook": "onPlace", "item": {"name": "Liquid Lantern", "kind": "block", "attack": 0.1, "nutrition": 0.0, "throwable": false}}

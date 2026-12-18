@@ -1,0 +1,1 @@
+{"chunk": "function onBreak(ctx, item, target)\n  if not target then\n    ctx.spawnItem(\"brittle_ice_sword\", 1)\n    return\n  end\n  ctx.say(\"You broke the sword.\")\n  ctx.spawnItem(\"brittle_ice_sword\", 1)\nend", "hook": "onBreak", "item": {"name": "Brittle Ice Sword", "kind": "item", "attack": 0.6, "nutrition": 0.0, "throwable": false}}

@@ -1,0 +1,1 @@
+{"chunk": "function onInteract(ctx, item, target)\n  if target and target.name ~= \"\" then\n    ctx.say(\"You examine the Magic Mirror.\")\n  else\n    ctx.say(\"The Magic Mirror is a reflective object.\")\n  end\nend", "hook": "onInteract", "item": {"name": "Magic Mirror", "kind": "item", "attack": 0.15, "nutrition": 0.0, "throwable": false}}

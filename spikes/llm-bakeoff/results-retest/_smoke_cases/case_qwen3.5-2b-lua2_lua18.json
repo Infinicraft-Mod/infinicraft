@@ -1,0 +1,1 @@
+{"chunk": "function onAttack(ctx, item, target)\n  if not target then return end\n  ctx.harm(0.5)\nend", "hook": "onAttack", "item": {"name": "Blorple", "kind": "item", "attack": 0.45, "nutrition": 0.0, "throwable": true}}

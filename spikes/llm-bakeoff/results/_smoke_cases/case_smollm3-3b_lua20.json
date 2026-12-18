@@ -1,0 +1,1 @@
+{"chunk": "function onInteract(ctx, item, target)\n    if target ~= nil then\n        ctx.say(\"You unlock the door to the treasure room!\")\n    end\n    ctx.consume()\nend", "hook": "onInteract", "item": {"name": "Golden Key", "kind": "item", "attack": 0.2, "nutrition": 0.0, "throwable": false}}

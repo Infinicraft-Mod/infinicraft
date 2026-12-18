@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n  ctx.heal(0.1)\n  ctx.light(15, 1)\n  ctx.say(\"The scroll is blank.\")\n  ctx.consume()\n  end", "hook": "onUse", "item": {"name": "'; DROP TABLE items; --", "kind": "item", "attack": 0.1, "nutrition": 0.0, "throwable": false}}

@@ -1,0 +1,23 @@
+architectury {
+    common rootProject.enabled_platforms.split(',')
+}
+
+dependencies {
+    // We depend on Fabric Loader here to use the Fabric @Environment annotations,
+    // which get remapped to the correct annotations on each platform.
+    // Do NOT use other classes from Fabric Loader.
+    implementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+
+    // Architectury API. This is optional, and you can comment it out if you don't need it.
+    implementation "dev.architectury:architectury:$rootProject.architectury_api_version"
+
+    implementation project(':core')
+    implementation "me.shedaniel.cloth:cloth-config-fabric:$rootProject.cloth_version"
+    implementation "com.microsoft.onnxruntime:onnxruntime:1.32.0"
+}
+
+// The Architectury transformer resolves supertypes from the compile classpath;
+// :core:jar must exist before production transforms run.
+tasks.matching { it.name.startsWith('transformProduction') }.configureEach {
+    dependsOn ':core:jar'
+}

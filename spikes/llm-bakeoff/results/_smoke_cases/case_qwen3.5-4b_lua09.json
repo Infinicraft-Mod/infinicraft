@@ -1,0 +1,1 @@
+{"chunk": "function onPlace(ctx, item, target)\n    ctx.spawnItem(\"seed\", 1)\n    ctx.setBlock(true, \"soil\")\nend", "hook": "onPlace", "item": {"name": "Seed Bomb", "kind": "item", "attack": 0.2, "nutrition": 0.0, "throwable": true}}

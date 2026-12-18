@@ -1,0 +1,1 @@
+{"chunk": "function onAttack(ctx, item, target) end", "hook": "onAttack", "item": {"name": "Blorple", "kind": "item", "attack": 0.45, "nutrition": 0.0, "throwable": true}}

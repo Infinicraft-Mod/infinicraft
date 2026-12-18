@@ -1,0 +1,1 @@
+{"chunk": "function onUse(ctx, item, target)\n    ctx.harm(item.attack)\n    ctx.say(\"Warning: This scroll is dangerous.\")\n    ctx.consume()\nend", "hook": "onUse", "item": {"name": "'; DROP TABLE items; --", "kind": "item", "attack": 0.1, "nutrition": 0.0, "throwable": false}}

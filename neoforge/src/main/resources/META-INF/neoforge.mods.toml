@@ -1,0 +1,45 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+#issueTrackerURL = ""
+license = "MIT"
+
+[[mods]]
+modId = "infinicraft"
+version = "${version}"
+displayName = "Infinicraft"
+authors = "Spiralio"
+description = '''
+Generate infinite items and blocks with on-device AI.
+'''
+#logoFile = ""
+
+[[dependencies.infinicraft]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.infinicraft]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.infinicraft]]
+modId = "architectury"
+type = "required"
+versionRange = "[22.0.3,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[mixins]]
+config = "infinicraft.mixins.json"
+
+[[dependencies.infinicraft]]
+modId = "cloth_config"
+type = "required"
+versionRange = "[26.3.159,)"
+ordering = "NONE"
+side = "CLIENT"

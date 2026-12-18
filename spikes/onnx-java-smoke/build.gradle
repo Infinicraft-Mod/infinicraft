@@ -1,0 +1,29 @@
+plugins {
+    id 'application'
+}
+
+group = 'spikes'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.microsoft.onnxruntime:onnxruntime:1.32.0'
+}
+
+application {
+    mainClass = 'PixSmokeMain'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.named('run') {
+    jvmArgs '-Xmx512m'
+    jvmArgs '--enable-native-access=ALL-UNNAMED'
+}

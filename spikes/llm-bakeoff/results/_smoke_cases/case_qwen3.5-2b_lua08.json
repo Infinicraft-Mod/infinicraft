@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if item.name ~= \"Slideshow Block\" then return end\n    if target and target.type ~= \"player\" then return end\n    ctx.setBlock(target.position, \"Slideshow Block\", false)\nend", "hook": "onPlace", "item": {"name": "Slideshow Block", "kind": "block", "attack": 0.0, "nutrition": 0.0, "throwable": false}}

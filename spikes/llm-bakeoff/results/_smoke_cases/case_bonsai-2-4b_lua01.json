@@ -1,0 +1,1 @@
+{"chunk": "function onUse(ctx, item, target)\n    if item.nutrition > 0 then\n        ctx.heal(item.nutrition * 4)\n        ctx.consume()\n    end\nend", "hook": "onUse", "item": {"name": "Healing Potion", "kind": "item", "attack": 0.05, "nutrition": 0.6, "throwable": false}}

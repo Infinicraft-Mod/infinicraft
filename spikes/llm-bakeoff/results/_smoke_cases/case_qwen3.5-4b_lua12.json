@@ -1,0 +1,1 @@
+{"chunk": "function onInteract(ctx, item, target)\n    if target and target.name == \"player\" then\n        ctx.heal(item.nutrition * 4)\n        ctx.feed(0.1)\n        ctx.light(5, 2)\n        ctx.say(\"Nice rock!\")\n    end\nend", "hook": "onInteract", "item": {"name": "Pet Rock", "kind": "item", "attack": 0.3, "nutrition": 0.0, "throwable": true}}

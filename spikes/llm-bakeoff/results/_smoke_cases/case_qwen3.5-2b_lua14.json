@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if item.name ~= \"Firecracker\" then return end\n    if target == nil then return end\n    ctx.spawnItem(\"Firecracker\", 1)\n    ctx.say(\"BOOM!\")\nend", "hook": "onBreak", "item": {"name": "Firecracker", "kind": "item", "attack": 0.1, "nutrition": 0.0, "throwable": true}}

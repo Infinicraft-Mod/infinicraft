@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if target then\n        ctx.say(\"You found a suspicious scroll.\")\n    else\n        ctx.say(\"You found a suspicious scroll.\")\n    end\nend", "hook": "onUse", "item": {"name": "'; DROP TABLE items; --", "kind": "item", "attack": 0.1, "nutrition": 0.0, "throwable": false}}

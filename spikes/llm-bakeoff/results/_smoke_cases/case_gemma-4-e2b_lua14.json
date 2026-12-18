@@ -1,0 +1,1 @@
+{"chunk": "function onBreak(ctx, item, target)\n    if item.name == \"Firecracker\" then\n        ctx.spawnItem(\"Firecracker\", 1)\n    end\nend", "hook": "onBreak", "item": {"name": "Firecracker", "kind": "item", "attack": 0.1, "nutrition": 0.0, "throwable": true}}

@@ -1,0 +1,1 @@
+{"chunk": "function onInteract(ctx, item, target)\n    if not item or not item.name then return end\n    if item.kind == \"item\" then\n        ctx.say(\"You see your reflection.\")\n        ctx.light(10, 5)\n        ctx.consume()\n    end\nend", "hook": "onInteract", "item": {"name": "Magic Mirror", "kind": "item", "attack": 0.15, "nutrition": 0.0, "throwable": false}}

@@ -1,45 +1,83 @@
-# Infinicraft Project
+# Infinicraft
 
-Thank you to everyone who has contributed to the mod!
+Combine any two ingredients in the Infinicrafter and an AI invents the result:
+a new item or block with a generated name, description, traits, a 16x16 pixel-art
+texture, and optionally behavior scripts written in sandboxed Lua.
 
-The Minecraft Infinicraft mod from the Blucubed video. Feel free to use this code as long as you credit Blucubed (Spiralio).
-Blucubed Discord Server (for answering setup questions or crediting): [https://discord.gg/TveN5TTE7J](https://discord.gg/TveN5TTE7J)
+Minecraft **26.3** on **Fabric** and **NeoForge** (single jar per loader,
+Architectury-based). Java 25 required.
 
-## Setup
+## How it works
 
-### Mod Setup
+- Put two ingredients in the Infinicrafter. The server generates a definition
+  (schema-validated JSON from an inference provider), renders a texture with an
+  ONNX model, optionally generates + sandboxed-verifies Lua hooks, stores the
+  definition server-authoritatively (world SavedData), and syncs it to clients.
+- Items carry only a definition-id data component; the name/description/traits
+  come from the synced definition. Generated blocks are placed into the world
+  as a single block type whose BlockEntity references the definition (texture
+  rendered client-side by a block-entity renderer).
+- Same recipe always yields the same definition (deterministic id from
+  normalized ingredients + name).
 
-IMPORTANT: THIS MOD IS IN A DEVELOPMENT BUILD! IF YOU AREN'T FAMILIAR WITH PROGRAMMING/MODDING CONCEPTS, IT IS RECOMMENDED TO WAIT FOR A STABLE RELEASE BUILD.
+## Inference providers
 
-Download the mod's jar from the [website](https://infinicraft.org) or in `Releases`. The mod requires OWO lib and Mod Menu. You can change its settings by clicking `Mods` on the main menu, then `Infinicraft`, then the little icon in the top right. ~~By default the mod is set to the public Infinicraft backend. This can, however, be changed to a personal backend, if you prefer. If you do change backends, I'd recommend purging the cached recipes so that there won't be any client-backend discrepancies.~~ **THERE ISN'T A DEDICATED PUBLIC BACKEND YET, SO IT'S ACTUALLY JUST SET TO LOCALHOST BUT THERE WILL BE ONE EVENTUALLY!!!**
+Configured in the in-game config screen (ModMenu on Fabric, mod config button
+on NeoForge) or `config/infinicraft-common.json` on a dedicated server.
 
-### Personal Backend Setup (DEV SAVVY'S ONLY!)
+| Mode | What |
+| --- | --- |
+| Managed (default) | Downloads a pinned llama.cpp build + GGUF model (SHA-256 verified) into `config/infinicraft/` and spawns `llama-server` locally |
+| Remote | Any OpenAI-compatible `/v1/chat/completions` endpoint (LM Studio, llama.cpp server, Ollama, cloud) |
+| Off | Generation disabled |
 
-1. Install Ollama and llama3
-2. Download the infinicraft-server folder here on GitHub.
-3. Run the server python script.
-4. It should now be running on port `17707`, though you can change that as well as the prompt inside the script itself. It's not that hard to find.
+Presets (managed): `qwen3.5-0.8b` (lite), `qwen3.5-2b` (balanced, default),
+`bonsai-2-4b`, `bonsai-2-9b`, `qwen3.5-4b` (quality). First generation downloads
+the model (~0.5-2.7 GB, one time).
 
-## Credits
+## Textures
 
-Blucubed; original mod base
+On-device ONNX pixel-art models (MiniPixelArt `mini-m-p1` default, or Pixy with
+endesga32/minecraft palettes), downloaded once with SHA-256 pins into
+`config/infinicraft/textures/`. A procedural fallback texture is always
+available offline. Client-side, generated textures are served through a
+generated resource pack (`infinicraft-generated`) plus standalone textures for
+block rendering.
 
-PatelRahil; a few tooltips
+## Traits and Lua scripting
 
-timaaos; deprecated fork (integrated script into mod!)
+Generated items get traits (edible/nutrition, throwable, attack damage, light
+level). Definitions may also carry Lua hooks: `onUse`, `onConsume`, `onPlace`,
+`onInteract`, `onTick`, `onHit`. Scripts run in a sandboxed Lua VM (Cobalt,
+vendored jar; no file/network/process access, instruction + wall-clock budgets)
+with a small world API (`ctx.heal/harm/feed/launch/light/consume/say/spawnItem/setBlock`).
+Server owners can disable scripts and/or generated blocks in the config.
 
-Chara; bitross
+## Commands (`/infinicraft`, gamemaster permission)
 
-Brian Dean Ullery (NonzeroCornet34); a _lot_.
+- `generate <a> + <b>` — generate a definition from the console/permission
+- `status` — provider + definition-store status
+- `purge <definition-id>` — remove a definition and resync clients
+- `export-pack <file>` / `import-pack <file>` — definition packs (zip +
+  `manifest.json`, paths stay inside the world folder)
+- `migrate-legacy` — import legacy `config/infinicraft/items.json` +
+  `recipes.json` from the pre-rewrite mod
 
-BookCatKid; bug fixes
+## Development
 
-## Basic Structure
+```
+./gradlew :core:test :fabric:build :neoforge:build   # build + core tests
+./gradlew :fabric:runClient                          # dev client
+./gradlew :fabric:runServer                          # dev dedicated server
+```
 
-This system works in two parts. A client and a backend. The client talks to the backend to generate and store items.
+Layout: `:core` is a plain-Java module (model, codecs, provider/script SPIs,
+Lua engine adapter) with no Minecraft dependencies; `:common` holds the
+loader-agnostic game code; `:fabric` and `:neoforge` are thin loader modules.
+`spikes/` contains the pre-rewrite evidence (ONNX smoke tests, LLM bake-off,
+Lua shootout) behind the technology choices.
 
-### Minecraft Mod (Fabric 1.20.4)
+## License
 
-The mod has two items: infinicraft:infinite and infinicraft:infinicrafter. The first acts as a "universal item" and can take on any texture. Textures are stored in a 256-length array of integers representing colors (in decimal form) of a 16x16 sprite, with -1 representing transparency. The infinicrafter block takes two items and attempts to find a cached recipe for them.
-
-If a recipe is not cached, the mod sends a request to an Infinicraft backend (configurable) and adds the new item into `items.json`. Then it sends another request to generate a texture for the item with BitRoss.
+MIT. Lua scripting is powered by Cobalt (MIT, see
+`core/src/main/resources/thirdparty/cobalt/`).

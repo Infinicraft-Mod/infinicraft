@@ -1,0 +1,1 @@
+{"chunk": "function onPlace(ctx, item, target)\n  ctx.light(0.5, 10)\nend", "hook": "onPlace", "item": {"name": "Slideshow Block", "kind": "block", "attack": 0.0, "nutrition": 0.0, "throwable": false}}

@@ -1,0 +1,1 @@
+{"chunk": "function onUse(ctx, item, target)\n  if item.attack then\n    ctx.heal(item.attack * 4)\n  end\nend", "hook": "onUse", "item": {"name": "Rocket Boots", "kind": "item", "attack": 0.25, "nutrition": 0.0, "throwable": false}}

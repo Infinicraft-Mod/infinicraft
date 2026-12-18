@@ -1,0 +1,1 @@
+{ "model": { "type": "minecraft:special", "base": "infinicraft:item/infinite_block_base", "model": { "type": "infinicraft:definition_block" } } }

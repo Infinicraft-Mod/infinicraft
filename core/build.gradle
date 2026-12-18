@@ -1,0 +1,22 @@
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+// Vendored Cobalt uses Checker Framework nullness annotations (compile-time only).
+dependencies {
+    compileOnly 'org.checkerframework:checker-qual:3.49.3'
+}
+
+// Vendored Cobalt engine (built jar; sources require Cobalt's bytecode transform, see RENDERING.md notes in PR).
+dependencies {
+    implementation files('libs/cobalt-0.9.10.jar')
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.11.0'
+}

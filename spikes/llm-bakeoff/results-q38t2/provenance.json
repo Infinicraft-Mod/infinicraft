@@ -1,0 +1,16 @@
+{
+  "qwen3.8-27b-iq1s": {
+    "file": "Qwen3.8-27B-UD-IQ1_S.gguf",
+    "repo": "unsloth/Qwen3.8-27B-GGUF",
+    "bytes": 6192222208,
+    "sha256": "3895b6eaa91e705c06ad1938d16c22e86f073c6a67df86260a1da79be3d1f887",
+    "launch_args": "'exec' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/llama-cpp-linux/llama-b13335/llama-server' '-m' '/mnt/w/projects/infinicraft/spikes/llm-bakeoff/models/Qwen3.8-27B-UD-IQ1_S.gguf' '--host' '0.0.0.0' '--port' '17708' '-c' '4096' '--cache-ram' '0' '-t' '8' '--reasoning' 'off'",
+    "used_reasoning_off": true,
+    "server_build": "b13335",
+    "t2_only": true,
+    "lua_prompt": "system-lua.txt",
+    "lua_literal_signature": false,
+    "peak_ram_mb_sampled": 8041.9,
+    "port_free_after_stop": true
+  }
+}

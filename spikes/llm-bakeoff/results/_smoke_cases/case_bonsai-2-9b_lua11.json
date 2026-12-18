@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if target then\n        ctx.light(1, 3)\n        ctx.spawnItem(\"mirror\", 1)\n    end\nend", "hook": "onInteract", "item": {"name": "Magic Mirror", "kind": "item", "attack": 0.15, "nutrition": 0.0, "throwable": false}}

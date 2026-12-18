@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n  ctx.light(0.15, 3)\n  ctx.say(\"The mirror reflects your face, but the vines whisper a secret...\")\n  return true\nend", "hook": "onInteract", "item": {"name": "Magic Mirror", "kind": "item", "attack": 0.15, "nutrition": 0.0, "throwable": false}}

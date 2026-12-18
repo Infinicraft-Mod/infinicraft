@@ -1,0 +1,7 @@
+data/
+models/
+out/
+.venv/
+*.onnx
+*.safetensors
+*.pt

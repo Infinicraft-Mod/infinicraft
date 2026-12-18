@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if target then\n        if target.name == \"player\" then\n            if target.attack > 0 then\n                ctx.harm(target.attack)\n            end\n        end\n    end\nend", "hook": "onAttack", "item": {"name": "Blorple", "kind": "item", "attack": 0.45, "nutrition": 0.0, "throwable": true}}

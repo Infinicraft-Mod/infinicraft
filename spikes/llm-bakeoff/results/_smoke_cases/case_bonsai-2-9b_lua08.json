@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if item.kind == \"block\" then\n        ctx.light(1, 3)\n    end\nend", "hook": "onPlace", "item": {"name": "Slideshow Block", "kind": "block", "attack": 0.0, "nutrition": 0.0, "throwable": false}}

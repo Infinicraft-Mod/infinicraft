@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n  -- Blorple: a wobbly purple blorple. It attacks with a wobbly lunge.\n  ctx.heal(item.attack * 4)\n  ctx.say(\"Blorple wobbles and attacks!\")\n  ctx.spawnItem(\"Blorple\", 1)\nend", "hook": "onAttack", "item": {"name": "Blorple", "kind": "item", "attack": 0.45, "nutrition": 0.0, "throwable": true}}

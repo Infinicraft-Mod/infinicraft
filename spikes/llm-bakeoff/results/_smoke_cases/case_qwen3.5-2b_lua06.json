@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if target then\n        if target.name == \"player\" then\n            if target.attack >= item.attack then\n                ctx.harm(item.attack * 10)\n            end\n        end\n    end\nend", "hook": "onAttack", "item": {"name": "Feather Fan", "kind": "item", "attack": 0.08, "nutrition": 0.0, "throwable": true}}

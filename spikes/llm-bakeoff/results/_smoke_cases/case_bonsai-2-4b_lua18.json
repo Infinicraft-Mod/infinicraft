@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n\tif target and target.name == \"player\" then\n\t\tctx.harm(item.attack * 10)\n\t\tctx.say(\"Ouch!\")\n\tend\nend", "hook": "onAttack", "item": {"name": "Blorple", "kind": "item", "attack": 0.45, "nutrition": 0.0, "throwable": true}}

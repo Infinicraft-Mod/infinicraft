@@ -1,0 +1,1 @@
+{"chunk": "function onPlace(ctx, item, target)\n    local name = item.name\n    local level = 15\n    local seconds = 5\n    ctx.light(level, seconds)\n    ctx.say(\"The \" .. name .. \" has been placed. It will glow for 5 seconds.\")\nend", "hook": "onPlace", "item": {"name": "Liquid Lantern", "kind": "block", "attack": 0.1, "nutrition": 0.0, "throwable": false}}

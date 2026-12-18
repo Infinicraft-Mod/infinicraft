@@ -1,0 +1,1 @@
+{"chunk": "function onPlace(ctx, item, target)\n  if item.attack and item.attack > 0 then\n    ctx.harm(1)\n  end\nend", "hook": "onPlace", "item": {"name": "Seed Bomb", "kind": "item", "attack": 0.2, "nutrition": 0.0, "throwable": true}}

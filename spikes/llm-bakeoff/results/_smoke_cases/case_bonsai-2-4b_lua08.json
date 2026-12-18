@@ -1,0 +1,1 @@
+{"chunk": "function onPlace(ctx, item, target)\n    if item.kind == \"block\" then\n        ctx.say(\"Placed Slideshow Block\")\n        ctx.spawnItem(\"Slideshow Block\", 1)\n    end\nend", "hook": "onPlace", "item": {"name": "Slideshow Block", "kind": "block", "attack": 0.0, "nutrition": 0.0, "throwable": false}}

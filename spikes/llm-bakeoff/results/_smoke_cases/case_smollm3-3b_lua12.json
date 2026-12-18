@@ -1,0 +1,1 @@
+{"chunk": "function onInteract(ctx, item, target)\n    if target then\n        ctx.say(\"Pet Rock is now your pet!\")\n        ctx.spawnItem(\"Pet Rock\", 1)\n        ctx.consume()\n    end\nend", "hook": "onInteract", "item": {"name": "Pet Rock", "kind": "item", "attack": 0.3, "nutrition": 0.0, "throwable": true}}

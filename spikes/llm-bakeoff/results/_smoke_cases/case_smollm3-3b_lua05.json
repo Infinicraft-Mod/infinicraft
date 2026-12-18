@@ -1,0 +1,1 @@
+{"chunk": "function onAttack(ctx, item, target)\n    if target then\n        ctx.say(\"You swing the Glass Hammer at \" .. target.name)\n        if item.attack > 0 then\n            ctx.harm(item.attack * 2)\n        end\n    end\n    ctx.consume()\nend", "hook": "onAttack", "item": {"name": "Glass Hammer", "kind": "item", "attack": 0.65, "nutrition": 0.0, "throwable": false}}

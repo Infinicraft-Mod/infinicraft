@@ -1,0 +1,1 @@
+{"chunk": "function HOOK(ctx, item, target)\n    if target then\n        ctx.say(\"The compass points to a hidden treasure nearby.\")\n    end\n    ctx.consume()\nend", "hook": "onInteract", "item": {"name": "Talking Compass", "kind": "item", "attack": 0.05, "nutrition": 0.0, "throwable": false}}

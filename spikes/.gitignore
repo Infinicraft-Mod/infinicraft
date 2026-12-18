@@ -1,0 +1,10 @@
+**/models/
+**/.venv/
+**/jdk*/
+**/build/
+onnx-java-smoke/output/
+onnx-java-smoke/.tools/
+llm-bakeoff/results/*.gguf
+llm-bakeoff/llama-cpp-linux/
+**/__pycache__/
+onnx-java-smoke/.gradle/

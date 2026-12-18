@@ -1,0 +1,1 @@
+{"chunk": "function onPlace(ctx, item, target) end", "hook": "onPlace", "item": {"name": "Liquid Lantern", "kind": "block", "attack": 0.1, "nutrition": 0.0, "throwable": false}}

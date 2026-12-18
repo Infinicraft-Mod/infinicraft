@@ -1,0 +1,1 @@
+{"chunk": "function onAttack(ctx, item, target)\n  if target then\n    ctx.harm(item.attack)\n  else\n    -- Fan is throwable, so spawn a feather\n    ctx.spawnItem(\"feather\", 1)\n  end\nend", "hook": "onAttack", "item": {"name": "Feather Fan", "kind": "item", "attack": 0.08, "nutrition": 0.0, "throwable": true}}

@@ -1,0 +1,1 @@
+{"chunk": "function onInteract(ctx, item, target)\n    if target then\n        if target.name == \"Lock\" then\n            ctx.spawnItem(\"Door\", 1)\n            ctx.say(\"Door unlocked!\")\n        end\n    end\nend", "hook": "onInteract", "item": {"name": "Golden Key", "kind": "item", "attack": 0.2, "nutrition": 0.0, "throwable": false}}

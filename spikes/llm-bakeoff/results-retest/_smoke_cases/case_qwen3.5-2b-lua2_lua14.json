@@ -1,0 +1,1 @@
+{"chunk": "function onBreak(ctx, item, target)\n  ctx.say(\"Your firecracker has exploded!\")\n  ctx.spawnItem(\"Ash\", 10)\n  ctx.spawnItem(\"Powder\", 5)\nend", "hook": "onBreak", "item": {"name": "Firecracker", "kind": "item", "attack": 0.1, "nutrition": 0.0, "throwable": true}}

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "net.spiralio.infinicraft.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "client": [
+    "SnowballMixin"
+  ],
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

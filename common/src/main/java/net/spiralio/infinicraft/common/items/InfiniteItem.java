@@ -115,6 +115,10 @@ public class InfiniteItem extends Item {
         boolean throwable = def.traits() != null && def.traits().throwable();
         boolean edible = def.traits() != null && def.traits().nutritionalValue() > 0;
         if (throwable) {
+            level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    net.minecraft.sounds.SoundEvents.SNOWBALL_THROW,
+                    net.minecraft.sounds.SoundSource.NEUTRAL,
+                    0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
             Snowball snowball = new Snowball(level, player, stack.copyWithCount(1));
             snowball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.5F, 1.0F);
             level.addFreshEntity(snowball);

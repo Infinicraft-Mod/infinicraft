@@ -106,6 +106,9 @@ public class InfiniteBlock extends BaseEntityBlock {
     }
 
     private void dropBlockItem(Level level, BlockPos pos) {
+        if (level.isClientSide()) {
+            return;
+        }
         if (level.getBlockEntity(pos) instanceof InfiniteBlockEntity be && be.getDefinitionId() != null) {
             String defId = be.getDefinitionId();
             be.setDefinitionId(null);

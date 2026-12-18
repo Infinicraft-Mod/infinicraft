@@ -20,6 +20,12 @@ public final class InfinicraftNeoForgeClient {
     }
 
     @SubscribeEvent
+    public static void onRegisterMenuScreens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
+        event.register(net.spiralio.infinicraft.common.registries.ModRegistries.INFINICRAFTER_MENU.get(),
+                net.spiralio.infinicraft.client.screen.InfinicrafterScreen::new);
+    }
+
+    @SubscribeEvent
     public static void onRegisterParticleProviders(
             net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(net.spiralio.infinicraft.common.registries.ModRegistries.DEFINITION_PARTICLE.get(),

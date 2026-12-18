@@ -58,14 +58,14 @@ public final class ModCommands {
                                                                 "Generating " + key.key() + " (async)..."), false);
                                                         GenerationService.get().generate(level, key, a, b,
                                                                 player == null ? null : player.getUUID(),
-                                                                stored -> {
+                                                                stored -> level.getServer().execute(() -> {
                                                                     if (player != null && player.isAlive()) {
                                                                         player.getInventory().add(InfiniteItem.createStackForDef(1, stored));
                                                                     }
                                                                     source.sendSuccess(() -> Component.literal(
                                                                             "Generated " + stored.name()
                                                                                     + " (" + stored.id() + ", " + stored.kind() + ")"), false);
-                                                                },
+                                                                }),
                                                                 error -> source.sendSuccess(() -> Component.literal(
                                                                         "Generation failed for " + key.key() + ": " + error), false));
                                                         return 1;

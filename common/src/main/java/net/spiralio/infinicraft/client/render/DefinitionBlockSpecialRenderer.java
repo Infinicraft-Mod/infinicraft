@@ -18,13 +18,16 @@ import java.util.function.Consumer;
  * 3D block-item form of a generated block: draws the definition texture as a
  * unit cube using the block display transforms of its base model. Registered as
  * infinicraft:definition_block and used by items/infinite_block.json.
+ *
+ * The argument is the definition id, not a texture id: resolving the texture in
+ * submit keeps item entities correct after a definition sync or reload.
  */
-public final class DefinitionBlockSpecialRenderer implements SpecialModelRenderer<Identifier> {
+public final class DefinitionBlockSpecialRenderer implements SpecialModelRenderer<String> {
     public static final Identifier TYPE_ID = Identifier.fromNamespaceAndPath("infinicraft", "definition_block");
 
     @Override
-    public Identifier extractArgument(ItemStack stack) {
-        return ModComponents.getId(stack).map(DefTextureManager::textureIdFor).orElse(DefTextureManager.WHITE_ID);
+    public String extractArgument(ItemStack stack) {
+        return ModComponents.getId(stack).orElse("");
     }
 
     @Override
@@ -39,13 +42,16 @@ public final class DefinitionBlockSpecialRenderer implements SpecialModelRendere
     }
 
     @Override
-    public void submit(Identifier texture, PoseStack poseStack, SubmitNodeCollector collector,
+    public void submit(String definitionId, PoseStack poseStack, SubmitNodeCollector collector,
                        int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
+        Identifier texture = definitionId.isEmpty()
+                ? DefTextureManager.WHITE_ID
+                : DefTextureManager.textureIdFor(definitionId);
         CubeGeometry.submit(collector, poseStack, RenderTypes.itemCutout(texture), lightCoords, overlayCoords);
     }
 
     /** JSON: {"type": "infinicraft:definition_block"} (no fields). */
-    public record Unbaked() implements SpecialModelRenderer.Unbaked<Identifier> {
+    public record Unbaked() implements SpecialModelRenderer.Unbaked<String> {
         public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(new Unbaked());
 
         @Override
@@ -54,7 +60,7 @@ public final class DefinitionBlockSpecialRenderer implements SpecialModelRendere
         }
 
         @Override
-        public SpecialModelRenderer<Identifier> bake(BakingContext context) {
+        public SpecialModelRenderer<String> bake(BakingContext context) {
             return new DefinitionBlockSpecialRenderer();
         }
     }

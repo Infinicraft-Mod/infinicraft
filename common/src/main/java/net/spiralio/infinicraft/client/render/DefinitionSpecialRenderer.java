@@ -29,19 +29,12 @@ public final class DefinitionSpecialRenderer implements SpecialModelRenderer<Def
     private static final float Z_FRONT = 8.5f / 16.0f;
     private static final int ALPHA_CUTOFF = 128;
 
-    public record Argument(Identifier texture, byte[] rgba) {
+    public record Argument(String definitionId) {
     }
 
     @Override
     public Argument extractArgument(ItemStack stack) {
-        java.util.Optional<String> id = ModComponents.getId(stack);
-        if (id.isEmpty()) {
-            return new Argument(DefTextureManager.WHITE_ID, null);
-        }
-        byte[] rgba = ClientDefinitions.get(id.get())
-                .map(GeneratedDefinition::textureRgba)
-                .orElse(null);
-        return new Argument(DefTextureManager.textureIdFor(id.get()), rgba);
+        return new Argument(ModComponents.getId(stack).orElse(""));
     }
 
     @Override
@@ -57,11 +50,17 @@ public final class DefinitionSpecialRenderer implements SpecialModelRenderer<Def
     @Override
     public void submit(Argument argument, PoseStack poseStack, SubmitNodeCollector collector,
                        int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
-        collector.submitCustomGeometry(poseStack, RenderTypes.itemCutout(argument.texture()), (pose, consumer) -> {
+        String definitionId = argument.definitionId();
+        Identifier texture = definitionId.isEmpty()
+                ? DefTextureManager.WHITE_ID
+                : DefTextureManager.textureIdFor(definitionId);
+        byte[] rgba = definitionId.isEmpty() ? null
+                : ClientDefinitions.get(definitionId).map(GeneratedDefinition::textureRgba).orElse(null);
+        collector.submitCustomGeometry(poseStack, RenderTypes.itemCutout(texture), (pose, consumer) -> {
             quad(pose, consumer, Z_FRONT, 1.0f, lightCoords, overlayCoords, false);
             quad(pose, consumer, Z_BACK, -1.0f, lightCoords, overlayCoords, true);
-            if (argument.rgba() != null && argument.rgba().length >= 16 * 16 * 4) {
-                silhouetteSides(pose, consumer, argument.rgba(), lightCoords, overlayCoords);
+            if (rgba != null && rgba.length >= 16 * 16 * 4) {
+                silhouetteSides(pose, consumer, rgba, lightCoords, overlayCoords);
             }
         });
     }

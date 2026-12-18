@@ -14,12 +14,23 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class DefinitionParticle extends SingleQuadParticle {
     private static final Map<Identifier, Layer> LAYERS = new ConcurrentHashMap<>();
     private final Identifier texture;
+    private final float u0;
+    private final float u1;
+    private final float v0;
+    private final float v1;
 
     DefinitionParticle(ClientLevel level, double x, double y, double z,
                        double vx, double vy, double vz, Identifier texture,
                        TextureAtlasSprite sprite, RandomSource random) {
         super(level, x, y, z, vx, vy, vz, sprite);
         this.texture = texture;
+        int chunk = 4;
+        int ox = random.nextInt(16 / chunk) * chunk;
+        int oy = random.nextInt(16 / chunk) * chunk;
+        this.u0 = ox / 16.0f;
+        this.u1 = (ox + chunk) / 16.0f;
+        this.v0 = oy / 16.0f;
+        this.v1 = (oy + chunk) / 16.0f;
         this.quadSize = 0.08f + random.nextFloat() * 0.08f;
         this.lifetime = 20 + random.nextInt(20);
         this.gravity = 1.0f;
@@ -36,21 +47,21 @@ public final class DefinitionParticle extends SingleQuadParticle {
 
     @Override
     protected float getU0() {
-        return 0.0f;
+        return u0;
     }
 
     @Override
     protected float getU1() {
-        return 1.0f;
+        return u1;
     }
 
     @Override
     protected float getV0() {
-        return 0.0f;
+        return v0;
     }
 
     @Override
     protected float getV1() {
-        return 1.0f;
+        return v1;
     }
 }
